@@ -1,0 +1,100 @@
+<style>
+  :host {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  main {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+  }
+
+  th, td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  th {
+    background: #f5f5f5;
+    font-weight: 600;
+  }
+
+  .error {
+    color: #d32f2f;
+    margin-top: 1rem;
+  }
+
+  .loading {
+    color: #666;
+    margin-top: 1rem;
+  }
+
+  button {
+    margin-top: 1rem;
+    padding: 0.5rem 1.25rem;
+    background: #673ab7;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.875rem;
+  }
+
+    button:hover {
+      background: #5e35b1;
+    }
+</style>
+
+<main>
+  <h1>{{ title() }} — Weather Forecast</h1>
+
+  @if (loading()) {
+  <p class="loading">Loading weather data...</p>
+  }
+
+  @if (error()) {
+  <p class="error">{{ error() }}</p>
+  }
+
+  @if (forecasts().length > 0) {
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Temp (°C)</th>
+        <th>Temp (°F)</th>
+        <th>Summary</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (forecast of forecasts(); track forecast.date) {
+      <tr>
+        <td>{{ forecast.date }}</td>
+        <td>{{ forecast.temperatureC }}</td>
+        <td>{{ forecast.temperatureF }}</td>
+        <td>{{ forecast.summary }}</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+  }
+
+  <button (click)="loadWeather()">Refresh</button>
+</main>
+
+<router-outlet />
