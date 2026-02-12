@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Messaging.Api/Messaging.Api.csproj" Id="e6ccb410-68ed-498e-a2e8-501d3f589c14" />
+  <Project Path="Messaging.Web/Messaging.Web.csproj" Id="423a1107-c08f-455b-bf8d-0d59d4a14e00" />
+</Solution>
